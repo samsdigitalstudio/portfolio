@@ -36,3 +36,14 @@ if ('IntersectionObserver' in window) {
 } else {
   revealItems.forEach((item) => item.classList.add('visible'));
 }
+
+// Keep the original page content and styling intact while layering in the new enhancements.
+const enhancementStyles = document.createElement('link');
+enhancementStyles.rel = 'stylesheet';
+enhancementStyles.href = 'enhancements.css';
+document.head.append(enhancementStyles);
+
+const enhancementScript = document.createElement('script');
+enhancementScript.src = 'enhancements.js';
+enhancementScript.defer = true;
+document.head.append(enhancementScript);
