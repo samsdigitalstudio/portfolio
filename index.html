@@ -9,6 +9,60 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .price-prefix {
+      color: #85d39a;
+      margin-right: .25em;
+    }
+
+    .domain-price-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .domain-price-list .domain-price-title {
+      margin-bottom: 0;
+    }
+
+    .domain-price-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 1.25rem;
+      padding: .85rem 0;
+    }
+
+    .domain-price-row > div,
+    .domain-price-amount {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .35rem;
+    }
+
+    .domain-price-row + .domain-price-row {
+      margin-top: .5rem;
+      border-top: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    .domain-price-amount strong,
+    .domain-price-amount span {
+      white-space: nowrap;
+    }
+
+    @media (max-width: 600px) {
+      .domain-price-row {
+        grid-template-columns: 1fr;
+        gap: .65rem;
+      }
+
+      .domain-price-list {
+        gap: .75rem;
+      }
+    }
+  </style>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -69,10 +123,10 @@
         <p>Od jednoduché prezentace až po web, který zákazníkům ukáže vše důležité o vašem podniku.</p>
       </div>
       <div class="service-grid">
-        <article class="service-card reveal"><span class="service-number">01</span><div class="service-icon">✦</div><h3>Restaurace a kavárny</h3><p>Jídelní lístek, nabídka, fotografie a informace o podniku na jednom místě.</p></article>
-        <article class="service-card reveal"><span class="service-number">02</span><div class="service-icon">🔧</div><h3>Autoservisy</h3><p>Přehled služeb, otevírací doba a snadný způsob, jak se spojit s autoservisem.</p></article>
+        <article class="service-card reveal"><span class="service-number">01</span><div class="service-icon">✦</div><h3>Restaurace a kavárny</h3><p>Jídelní lístek, nabídka, fotografie a informace o vašem podnikání.</p></article>
+        <article class="service-card reveal"><span class="service-number">02</span><div class="service-icon">🔧</div><h3>Autoservisy</h3><p>Přehled služeb, otevírací doba a snadný způsob, jak se ozvat.</p></article>
         <article class="service-card reveal"><span class="service-number">03</span><div class="service-icon">✂</div><h3>Kadeřnictví a salony</h3><p>Prezentace služeb, cen a prací, aby se zákazníci mohli snadno rozhodnout.</p></article>
-        <article class="service-card reveal"><span class="service-number">04</span><div class="service-icon">▣</div><h3>Firemní weby</h3><p>Moderní online vizitka pro živnostníky, malé firmy i lokální podniky.</p></article>
+        <article class="service-card reveal"><span class="service-number">04</span><div class="service-icon">▣</div><h3>Firemní weby</h3><p>Moderní online vizitka pro živnostníky, malé firmy a profesionály.</p></article>
       </div>
       <p class="other-services">A také další webové projekty podle vašich požeb.</p>
     </section>
@@ -126,8 +180,8 @@
         <p>Každý projekt začíná domluvou o tom, co přesně potřebujete.</p>
       </div>
       <div class="price-grid">
-        <article class="price-card reveal"><p class="price-type">ZÁKLADNÍ PREZENTACE</p><h3>Jednoduchý web</h3><p class="price-description">Přehledná webová stránka pro představení vaší firmy a služeb.</p><div class="price"><strong><span class="price-from">od</span> 3 000 Kč</strong></div><a class="button button-outline" href="#kontakt">Mám zájem <span>↗</span></a></article>
-        <article class="price-card price-featured reveal"><p class="price-type">PRO RESTAURACE</p><h3>Restauranční web</h3><p class="price-description">Web pro restauraci nebo kavárnu s prostorem pro menu, kontakty a fotografie.</p><div class="price"><strong><span class="price-from">od</span> 4 000 Kč</strong></div><a class="button button-primary" href="#kontakt">Mám zájem <span>↗</span></a></article>
+        <article class="price-card reveal"><p class="price-type">ZÁKLADNÍ PREZENTACE</p><h3>Jednoduchý web</h3><p class="price-description">Přehledná webová stránka pro představení vaší firmy a služeb.</p><div class="price"><span class="price-prefix">od</span><strong>3 000</strong><span>Kč</span></div><a class="button button-outline" href="#kontakt">Mám zájem <span>↗</span></a></article>
+        <article class="price-card price-featured reveal"><p class="price-type">PRO RESTAURACE</p><h3>Restauranční web</h3><p class="price-description">Web pro restauraci nebo kavárnu s prostorem pro menu, kontakty a fotografie.</p><div class="price"><span class="price-prefix">od</span><strong>4 000</strong><span>Kč</span></div><a class="button button-primary" href="#kontakt">Mám zájem <span>↗</span></a></article>
         <article class="price-card reveal">
           <p class="price-type">PRAVIDELNÁ SPRÁVA</p>
           <h3>Správa webu</h3>
