@@ -22,22 +22,13 @@ if (contactPanel) {
 
       <div class="contact-content">
         <section class="contact-guide" aria-labelledby="contact-guide-title">
-          <label id="contact-guide-title" for="inquiry-details">Co napsat do e-mailu</label>
-          <p class="contact-note">Napište nám prosím:</p>
+          <h3 id="contact-guide-title">Informace o doméně</h3>
+          <p class="contact-note">Napište nám, jak chcete vyřešit doménu:</p>
           <ul class="contact-note-list">
-            <li>název firmy nebo projektu,</li>
-            <li>jaký typ webu chcete,</li>
-            <li>co by měl web obsahovat,</li>
-            <li>další požadavky a přibližný rozpočet.</li>
-            <li>Napište nám, jak chcete vyřešit doménu:
-              <ul>
-                <li>Chci bezplatnou variantu domény.</li>
-                <li>Už mám vlastní doménu (napište jakou).</li>
-                <li>Chci, abyste mi doménu zajistili.</li>
-              </ul>
-            </li>
+            <li>Chci bezplatnou variantu domény.</li>
+            <li>Už mám vlastní doménu (napište jakou).</li>
+            <li>Chci, abyste mi doménu zajistili.</li>
           </ul>
-          <textarea id="inquiry-details" class="domain-details" rows="10"></textarea>
         </section>
 
         <section class="contact-template" aria-labelledby="contact-template-title">
@@ -64,27 +55,7 @@ Děkuji a budu se těšit na odpověď.</pre>
 
   const emailLink = contactPanel.querySelector('#send-inquiry-email');
   const template = contactPanel.querySelector('#inquiry-template');
-  const inquiryDetails = contactPanel.querySelector('#inquiry-details');
-
-  const updateInquiry = () => {
-    const answer = inquiryDetails.value.trim();
-
-    template.textContent = `Subject: Poptávka tvorby webových stránek
-
-Dobrý den,
-
-měl/a bych zájem o vytvoření webových stránek.
-
-Zpráva zákazníka:
-${answer || ''}
-
-Děkuji a budu se těšit na odpověď.`;
-
-    const subject = 'Poptávka tvorby webových stránek';
-    const body = template.textContent;
-    emailLink.href = `mailto:samsdigital.studio@seznam.cz?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  };
-
-  inquiryDetails.addEventListener('input', updateInquiry);
-  updateInquiry();
+  const subject = 'Poptávka tvorby webových stránek';
+  const body = template.textContent;
+  emailLink.href = `mailto:samsdigital.studio@seznam.cz?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
