@@ -22,12 +22,20 @@ if (contactPanel) {
 
       <div class="contact-content">
         <section class="contact-guide" aria-labelledby="contact-guide-title">
-          <h3 id="contact-guide-title">Informace o doméně</h3>
-          <p class="contact-note">Napište nám, jak chcete vyřešit doménu:</p>
+          <h3 id="contact-guide-title">Co napsat do e-mailu</h3>
+          <p class="contact-note">Napište nám prosím:</p>
           <ul class="contact-note-list">
-            <li>Chci bezplatnou variantu domény.</li>
-            <li>Už mám vlastní doménu (napište jakou).</li>
-            <li>Chci, abyste mi doménu zajistili.</li>
+            <li>název firmy nebo projektu,</li>
+            <li>jaký typ webu chcete,</li>
+            <li>co by měl web obsahovat,</li>
+            <li>další požadavky a přibližný rozpočet.</li>
+            <li>Jak chcete vyřešit doménu?
+              <ul>
+                <li>Chci bezplatnou variantu domény.</li>
+                <li>Už mám vlastní doménu (napište jakou).</li>
+                <li>Chci, abyste mi doménu zajistili.</li>
+              </ul>
+            </li>
           </ul>
         </section>
 
