@@ -7,22 +7,22 @@
     {
       icon: '↻',
       title: 'Redesign webu',
-      description: 'Vylepšení vzhledu a přehlednosti stávajícího webu s ohledem na vaše současné potřeby.'
+      description: 'Nový, přehlednější vzhled stávajícího webu, který lépe odpovídá vašemu podnikání a potřebám zákazníků.'
     },
     {
       icon: '✎',
-      title: 'Úpravy a aktualizace webu',
-      description: 'Praktické úpravy textů, informací a obsahu, aby váš web zůstal aktuální.'
+      title: 'Úpravy stávajících webů',
+      description: 'Úpravy textů, informací i jednotlivých částí webu. Pomůžeme vám udržet obsah aktuální.'
     },
     {
       icon: '⌕',
-      title: 'Základní SEO optimalizace',
-      description: 'Základní vyladění obsahu a struktury stránek pro lepší srozumitelnost ve vyhledávání.'
+      title: 'Základní SEO',
+      description: 'Základní úpravy obsahu a struktury stránek pro lepší srozumitelnost webu i jeho obsahu pro vyhledávače.'
     },
     {
       icon: '◷',
       title: 'Údržba webu',
-      description: 'Průběžná péče a aktualizace, které pomáhají udržet web přehledný a funkční.'
+      description: 'Pravidelná péče, drobné úpravy a aktualizace podle domluvených potřeb vašeho webu.'
     }
   ];
 
@@ -34,6 +34,27 @@
     card.querySelector('p').textContent = service.description;
     serviceGrid.append(card);
   });
+
+  const projectDetails = [
+    {
+      description: 'Sam’s Arcade Hub je vlastní herní webový projekt s arkádovým rozcestníkem a samostatnými hrami. Ukazuje práci s výrazným vizuálním stylem, herním rozhraním a interaktivními prvky.',
+      features: [
+        'Rozcestník s hrami Pong, Snake, šachy a simulací vypnutí.',
+        'Interaktivní herní rozhraní a ovládání přizpůsobené také dotykovým obrazovkám.',
+        'Nastavení zvuku, vizuálních efektů a animací.'
+      ],
+      technologies: ['HTML', 'CSS', 'JavaScript']
+    },
+    {
+      description: 'Ukázková prezentace restaurace U Starého Mlýna. Web představuje podnik, jeho kuchyni a výběr jídel v tradičně laděném vizuálním stylu. Jde o fiktivní projekt vytvořený pro prezentaci.',
+      features: [
+        'Úvodní prezentace restaurace s výzvou k prohlédnutí menu.',
+        'Sekce s příběhem podniku a nabídkou jídel včetně cen.',
+        'Kontaktní informace a navigace mezi částmi stránky.'
+      ],
+      technologies: ['HTML', 'CSS', 'JavaScript']
+    }
+  ];
 
   const detailDialog = document.createElement('dialog');
   detailDialog.className = 'project-dialog';
@@ -47,16 +68,19 @@
         <h2 id="project-dialog-title"></h2>
         <p class="dialog-description"></p>
         <section class="dialog-features" aria-labelledby="dialog-features-heading">
-          <h3 id="dialog-features-heading">Co projekt ukazuje</h3>
-          <ul></ul>
+          <h3 id="dialog-features-heading">Hlavní prvky projektu</h3>
+          <ul class="dialog-feature-list"></ul>
+        </section>
+        <section class="dialog-technologies" aria-labelledby="dialog-technologies-heading">
+          <h3 id="dialog-technologies-heading">Použité technologie</h3>
+          <ul class="dialog-technology-list"></ul>
         </section>
         <a class="button button-primary dialog-live-link" target="_blank" rel="noopener">Navštívit živý projekt <span>↗</span></a>
       </div>
     </div>`;
   document.body.append(detailDialog);
 
-  const closeButton = detailDialog.querySelector('.dialog-close');
-  closeButton.addEventListener('click', () => detailDialog.close());
+  detailDialog.querySelector('.dialog-close').addEventListener('click', () => detailDialog.close());
   detailDialog.addEventListener('click', (event) => {
     if (event.target === detailDialog) detailDialog.close();
   });
@@ -67,7 +91,6 @@
     if (!info || !liveLink) return;
 
     const title = info.querySelector('h3')?.textContent.trim() || `Projekt ${index + 1}`;
-    const description = info.querySelector('p:not(.eyebrow)')?.textContent.trim() || '';
     const category = info.querySelector('.eyebrow')?.textContent.trim() || 'Projekt';
     const preview = card.querySelector('.project-visual');
     const button = document.createElement('button');
@@ -78,10 +101,14 @@
     liveLink.insertAdjacentElement('afterend', button);
 
     button.addEventListener('click', () => {
+      const details = projectDetails[index];
       detailDialog.querySelector('.dialog-category').textContent = category;
       detailDialog.querySelector('#project-dialog-title').textContent = title;
-      detailDialog.querySelector('.dialog-description').textContent = description;
-      detailDialog.querySelector('.dialog-live-link').href = liveLink.href;
+      detailDialog.querySelector('.dialog-description').textContent = details?.description || '';
+      const dialogLink = detailDialog.querySelector('.dialog-live-link');
+      dialogLink.href = liveLink.href;
+      dialogLink.setAttribute('aria-label', `Otevřít živý projekt: ${title}`);
+
       const previewSlot = detailDialog.querySelector('.dialog-preview');
       previewSlot.replaceChildren();
       if (preview) {
@@ -90,15 +117,20 @@
         previewSlot.append(previewCopy);
       }
 
-      const featureList = detailDialog.querySelector('.dialog-features ul');
+      const featureList = detailDialog.querySelector('.dialog-feature-list');
       featureList.replaceChildren();
-      const features = index === 0
-        ? ['Vlastní herní webový projekt.', 'Ukázka webového designu a interaktivních prvků.']
-        : ['Ukázková prezentace restaurace.', 'Nabídka jídel a informace o podniku.', 'Fiktivní projekt vytvořený pro prezentaci.'];
-      features.forEach((feature) => {
+      (details?.features || []).forEach((feature) => {
         const item = document.createElement('li');
         item.textContent = feature;
         featureList.append(item);
+      });
+
+      const technologyList = detailDialog.querySelector('.dialog-technology-list');
+      technologyList.replaceChildren();
+      (details?.technologies || []).forEach((technology) => {
+        const item = document.createElement('li');
+        item.textContent = technology;
+        technologyList.append(item);
       });
       detailDialog.showModal();
     });

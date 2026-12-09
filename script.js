@@ -37,22 +37,22 @@ if ('IntersectionObserver' in window) {
   revealItems.forEach((item) => item.classList.add('visible'));
 }
 
-// Keep the original page content and styling intact while layering in the new enhancements.
-const enhancementStyles = document.createElement('link');
-enhancementStyles.rel = 'stylesheet';
-enhancementStyles.href = 'enhancements.css';
-document.head.append(enhancementStyles);
+// Layer the refinements onto the existing site without replacing its branding or content.
+[
+  'enhancements.css',
+  'contact-enhancements.css',
+  'professional.css'
+].forEach((href) => {
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = href;
+  document.head.append(link);
+});
 
 const enhancementScript = document.createElement('script');
 enhancementScript.src = 'enhancements.js';
 enhancementScript.defer = true;
 document.head.append(enhancementScript);
-
-// Load the redesigned contact section and its responsive styling.
-const contactStyles = document.createElement('link');
-contactStyles.rel = 'stylesheet';
-contactStyles.href = 'contact-enhancements.css';
-document.head.append(contactStyles);
 
 const contactScript = document.createElement('script');
 contactScript.src = 'contact-enhancements.js';
