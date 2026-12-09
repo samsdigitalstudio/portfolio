@@ -29,7 +29,7 @@ if (contactPanel) {
             <li>jaký typ webu chcete,</li>
             <li>co by měl web obsahovat,</li>
             <li>další požadavky a přibližný rozpočet.</li>
-            <li>Napište nám, jak chcete vyřešit doménu:
+            <li>Jak chcete vyřešit doménu?
               <ul>
                 <li>Chci bezplatnou variantu domény.</li>
                 <li>Už mám vlastní doménu (napište jakou).</li>
