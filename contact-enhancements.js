@@ -9,7 +9,7 @@ if (contactPanel) {
         <p class="contact-intro">Rádi se dozvíme více o vašem nápadu. Napište nám e-mail a společně probereme, jaký web se hodí právě pro vaše podnikání.</p>
 
         <p class="contact-preferred">E-mail je náš preferovaný způsob kontaktu</p>
-        <p class="contact-preferred-copy">E-mail nám umožní v klidu si projít vaše požadavky a připravit vhodný další postup. Nemusíte mít vše dopředu přesně vymyšlené — ozveme se vám a vše společně probereme.</p>
+        <p class="contact-preferred-copy">E-mail nám umožní v klidu si projít vaše požadavky a připravit vhodný další postup. Nemusíte mít vše dopředu přesně vymyšlené — ozveme se vám a vše společně doladíme.</p>
 
         <div class="contact-details">
           <span class="contact-label">E-MAIL · PREFEROVANÝ KONTAKT</span>
@@ -45,8 +45,7 @@ if (contactPanel) {
               <p>Fotografie, logo, texty nebo jiné materiály, které chcete na webu použít?</p>
             </li>
             <li>
-              <strong>Jaký máte přibližně termín dokončení?</strong>
-              <p>Kdy byste chtěli mít web hotový?</p>
+              <strong>Jaký máte rozpočet? (nepovinné)</strong>
             </li>
             <li>
               <strong>Jak chcete vyřešit doménu?</strong>
