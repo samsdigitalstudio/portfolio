@@ -64,6 +64,32 @@
   margin: 0 0 16px;
   font: 700 clamp(19px, 2vw, 23px)/1.25 'Space Grotesk', sans-serif;
 }
+.contact-guide label {
+  display: block;
+  margin: 0 0 16px;
+  color: #f5f7fa;
+  font: 700 clamp(19px, 2vw, 23px)/1.25 'Space Grotesk', sans-serif;
+}
+.domain-details {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  resize: vertical;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #ffffff18;
+  border-radius: 10px;
+  outline: none;
+  background: #ffffff05;
+  color: #d4d7df;
+  font: 500 15px/1.55 'DM Sans', sans-serif;
+}
+.domain-details::placeholder { color: #8d949f; opacity: 1; }
+.domain-details:focus {
+  border-color: #b8f36b;
+  background: #b8f36b08;
+  box-shadow: 0 0 0 3px #b8f36b18;
+}
 .domain-choice-list {
   display: grid;
   gap: 10px;
