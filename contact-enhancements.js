@@ -9,7 +9,7 @@ if (contactPanel) {
         <p class="contact-intro">Rádi se dozvíme více o vašem nápadu. Napište nám e-mail a společně probereme, jaký web se hodí právě pro vaše podnikání.</p>
 
         <p class="contact-preferred">E-mail je náš preferovaný způsob kontaktu</p>
-        <p class="contact-preferred-copy">E-mail nám umožní v klidu si projít vaše požadavky a připravit vhodný další postup. Nemusíte mít vše dopředu přesně vymyšlené — ozveme se a vše společně doladíme.</p>
+        <p class="contact-preferred-copy">E-mail nám umožní v klidu si projít vaše požadavky a připravit vhodný další postup. Nemusíte mít vše dopředu přesně vymyšlené — ozveme se vám a vše společně probereme.</p>
 
         <div class="contact-details">
           <span class="contact-label">E-MAIL · PREFEROVANÝ KONTAKT</span>
@@ -37,7 +37,7 @@ if (contactPanel) {
               </ul>
             </li>
           </ul>
-          <textarea id="inquiry-details" class="domain-details" rows="10" placeholder="Napište nám prosím uvedené informace a svou představu o webu..."></textarea>
+          <textarea id="inquiry-details" class="domain-details" rows="10"></textarea>
         </section>
 
         <section class="contact-template" aria-labelledby="contact-template-title">
