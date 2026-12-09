@@ -23,20 +23,40 @@ if (contactPanel) {
       <div class="contact-content">
         <section class="contact-guide" aria-labelledby="contact-guide-title">
           <h3 id="contact-guide-title">Co napsat do e-mailu</h3>
-          <p class="contact-note">Napište nám prosím:</p>
-          <ul class="contact-note-list">
-            <li>název firmy nebo projektu,</li>
-            <li>jaký typ webu chcete,</li>
-            <li>co by měl web obsahovat,</li>
-            <li>další požadavky a přibližný rozpočet.</li>
-            <li>Jak chcete vyřešit doménu?
+          <ol class="contact-checklist">
+            <li>
+              <strong>O jaký web máte zájem?</strong>
+              <p>Jednoduchý prezentační web, nebo web pro restauraci či jiný podnik?</p>
+            </li>
+            <li>
+              <strong>Název firmy nebo projektu</strong>
+              <p>Jak se vaše firma, podnik nebo projekt jmenuje?</p>
+            </li>
+            <li>
+              <strong>Čím se zabýváte?</strong>
+              <p>Stručně popište své služby, produkty nebo činnost.</p>
+            </li>
+            <li>
+              <strong>Jaké informace chcete na webu zobrazit?</strong>
+              <p>Například kontakty, otevírací dobu, ceník, nabídku služeb nebo jídelní lístek.</p>
+            </li>
+            <li>
+              <strong>Máte vlastní podklady?</strong>
+              <p>Fotografie, logo, texty nebo jiné materiály, které chcete na webu použít?</p>
+            </li>
+            <li>
+              <strong>Jaký máte přibližně termín dokončení?</strong>
+              <p>Kdy byste chtěli mít web hotový?</p>
+            </li>
+            <li>
+              <strong>Jak chcete vyřešit doménu?</strong>
               <ul>
                 <li>Chci bezplatnou variantu domény.</li>
                 <li>Už mám vlastní doménu (napište jakou).</li>
                 <li>Chci, abyste mi doménu zajistili.</li>
               </ul>
             </li>
-          </ul>
+          </ol>
         </section>
 
         <section class="contact-template" aria-labelledby="contact-template-title">
