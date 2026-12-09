@@ -22,22 +22,9 @@ if (contactPanel) {
 
       <div class="contact-content">
         <section class="contact-guide" aria-labelledby="contact-guide-title">
-          <h3 id="contact-guide-title">Jak chcete vyřešit doménu svého webu?</h3>
-          <div class="domain-choice-list" role="radiogroup" aria-labelledby="contact-guide-title">
-            <label class="domain-choice">
-              <input type="radio" name="domain-choice" value="Chci bezplatnou variantu domény." checked>
-              <span>Chci bezplatnou variantu domény.</span>
-            </label>
-            <label class="domain-choice">
-              <input type="radio" name="domain-choice" value="Už mám vlastní doménu.">
-              <span>Už mám vlastní doménu.</span>
-            </label>
-            <label class="domain-choice">
-              <input type="radio" name="domain-choice" value="Chci, abyste mi doménu zajistili.">
-              <span>Chci, abyste mi doménu zajistili.</span>
-            </label>
-          </div>
-          <p class="contact-note">Při výběru bezplatné varianty najdeme dostupné řešení, například poddoménu hostingového poskytovatele. Nezaručujeme bezplatnou doménu .cz.</p>
+          <label id="contact-guide-title" for="domain-details">Co nám chcete sdělit? (například požadavky na doménu)</label>
+          <textarea id="domain-details" class="domain-details" rows="7" placeholder="Napište nám svou představu o webu, jakou doménu byste chtěli, jakou doménu už vlastníte, nebo zda potřebujete s výběrem a zajištěním domény poradit..."></textarea>
+          <p class="contact-note">Můžete napsat požadovaný název domény, vlastní doménu, preferovanou variantu nebo jakékoli další informace. Pokud si doménou nejste jistí, poradíme vám s výběrem i zajištěním.</p>
         </section>
 
         <section class="contact-template" aria-labelledby="contact-template-title">
@@ -52,7 +39,7 @@ měl/a bych zájem o vytvoření webových stránek.
 Název firmy:
 Typ webu:
 Co by měl web obsahovat:
-Doména: Chci bezplatnou variantu domény.
+Doména a další informace:
 Další požadavky:
 Přibližný rozpočet:
 
@@ -64,11 +51,10 @@ Děkuji a budu se těšit na odpověď.</pre>
 
   const emailLink = contactPanel.querySelector('#send-inquiry-email');
   const template = contactPanel.querySelector('#inquiry-template');
-  const choices = [...contactPanel.querySelectorAll('input[name="domain-choice"]')];
+  const domainDetails = contactPanel.querySelector('#domain-details');
 
-  const updateDomainChoice = () => {
-    const selected = choices.find((choice) => choice.checked);
-    const answer = selected?.value || '';
+  const updateInquiry = () => {
+    const answer = domainDetails.value.trim() || '';
 
     template.textContent = `Subject: Poptávka tvorby webových stránek
 
@@ -79,7 +65,7 @@ měl/a bych zájem o vytvoření webových stránek.
 Název firmy:
 Typ webu:
 Co by měl web obsahovat:
-Doména: ${answer}
+Doména a další informace: ${answer}
 Další požadavky:
 Přibližný rozpočet:
 
@@ -90,6 +76,6 @@ Děkuji a budu se těšit na odpověď.`;
     emailLink.href = `mailto:samsdigital.studio@seznam.cz?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
-  choices.forEach((choice) => choice.addEventListener('change', updateDomainChoice));
-  updateDomainChoice();
+  domainDetails.addEventListener('input', updateInquiry);
+  updateInquiry();
 }
