@@ -12,7 +12,7 @@ if (contactPanel) {
         <p class="contact-preferred-copy">E-mail nám umožní v klidu si projít vaše požadavky a připravit vhodný další postup. Nemusíte mít vše dopředu přesně vymyšlené — ozveme se a vše společně doladíme.</p>
 
         <div class="contact-details">
-          <span class="contact-label">E-MAIL · PREFEROVANý KONTAKT</span>
+          <span class="contact-label">E-MAIL · PREFEROVANÝ KONTAKT</span>
           <a class="contact-email" href="mailto:samsdigital.studio@seznam.cz">samsdigital.studio@seznam.cz</a>
           <span class="contact-label">TELEFON</span>
           <a class="contact-value" href="tel:+420723173493">+420 723 173 493 <span>↗</span></a>
@@ -22,9 +22,22 @@ if (contactPanel) {
 
       <div class="contact-content">
         <section class="contact-guide" aria-labelledby="contact-guide-title">
-          <label id="contact-guide-title" for="domain-details">Co nám chcete sdělit? (například požadavky na doménu)</label>
-          <textarea id="domain-details" class="domain-details" rows="7" placeholder="Napište nám svou představu o webu, jakou doménu byste chtěli, jakou doménu už vlastníte, nebo zda potřebujete s výběrem a zajištěním domény poradit..."></textarea>
-          <p class="contact-note">Můžete napsat požadovaný název domény, vlastní doménu, preferovanou variantu nebo jakékoli další informace. Pokud si doménou nejste jistí, poradíme vám s výběrem i zajištěním.</p>
+          <label id="contact-guide-title" for="inquiry-details">Co napsat do e-mailu</label>
+          <p class="contact-note">Napište nám prosím:</p>
+          <ul class="contact-note-list">
+            <li>název firmy nebo projektu,</li>
+            <li>jaký typ webu chcete,</li>
+            <li>co by měl web obsahovat,</li>
+            <li>další požadavky a přibližný rozpočet.</li>
+            <li>Napište nám, jak chcete vyřešit doménu:
+              <ul>
+                <li>Chci bezplatnou variantu domény.</li>
+                <li>Už mám vlastní doménu (napište jakou).</li>
+                <li>Chci, abyste mi doménu zajistili.</li>
+              </ul>
+            </li>
+          </ul>
+          <textarea id="inquiry-details" class="domain-details" rows="10" placeholder="Napište nám prosím uvedené informace a svou představu o webu..."></textarea>
         </section>
 
         <section class="contact-template" aria-labelledby="contact-template-title">
@@ -36,12 +49,12 @@ Dobrý den,
 
 měl/a bych zájem o vytvoření webových stránek.
 
-Název firmy:
+Název firmy nebo projektu:
 Typ webu:
 Co by měl web obsahovat:
-Doména a další informace:
 Další požadavky:
 Přibližný rozpočet:
+Doména:
 
 Děkuji a budu se těšit na odpověď.</pre>
         </section>
@@ -51,10 +64,10 @@ Děkuji a budu se těšit na odpověď.</pre>
 
   const emailLink = contactPanel.querySelector('#send-inquiry-email');
   const template = contactPanel.querySelector('#inquiry-template');
-  const domainDetails = contactPanel.querySelector('#domain-details');
+  const inquiryDetails = contactPanel.querySelector('#inquiry-details');
 
   const updateInquiry = () => {
-    const answer = domainDetails.value.trim() || '';
+    const answer = inquiryDetails.value.trim();
 
     template.textContent = `Subject: Poptávka tvorby webových stránek
 
@@ -62,12 +75,8 @@ Dobrý den,
 
 měl/a bych zájem o vytvoření webových stránek.
 
-Název firmy:
-Typ webu:
-Co by měl web obsahovat:
-Doména a další informace: ${answer}
-Další požadavky:
-Přibližný rozpočet:
+Zpráva zákazníka:
+${answer || ''}
 
 Děkuji a budu se těšit na odpověď.`;
 
@@ -76,6 +85,6 @@ Děkuji a budu se těšit na odpověď.`;
     emailLink.href = `mailto:samsdigital.studio@seznam.cz?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
-  domainDetails.addEventListener('input', updateInquiry);
+  inquiryDetails.addEventListener('input', updateInquiry);
   updateInquiry();
 }
