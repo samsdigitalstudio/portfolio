@@ -47,3 +47,14 @@ const enhancementScript = document.createElement('script');
 enhancementScript.src = 'enhancements.js';
 enhancementScript.defer = true;
 document.head.append(enhancementScript);
+
+// Load the redesigned contact section and its responsive styling.
+const contactStyles = document.createElement('link');
+contactStyles.rel = 'stylesheet';
+contactStyles.href = 'contact-enhancements.css';
+document.head.append(contactStyles);
+
+const contactScript = document.createElement('script');
+contactScript.src = 'contact-enhancements.js';
+contactScript.defer = true;
+document.head.append(contactScript);
