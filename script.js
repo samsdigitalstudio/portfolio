@@ -58,3 +58,9 @@ const contactScript = document.createElement('script');
 contactScript.src = 'contact-enhancements.js';
 contactScript.defer = true;
 document.head.append(contactScript);
+
+// Keep all prices in the main pricing cards in the same Czech display format.
+document.querySelectorAll('.pricing .price-grid > .price-card .price strong').forEach((amount) => {
+  const value = amount.textContent.trim();
+  if (!value.startsWith('od ')) amount.textContent = `od ${value}`;
+});
