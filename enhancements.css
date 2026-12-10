@@ -13,16 +13,53 @@ button:focus-visible, a:focus-visible { outline: 2px solid #b8f36b; outline-offs
   transform: translateY(-4px);
   box-shadow: 0 16px 38px #0005;
 }
-.service-grid { grid-auto-rows: 1fr; }
-.service-card { display: flex; flex-direction: column; }
-.service-card p { margin-top: auto; }
-.service-icon { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #b8f36b30; border-radius: 12px; background: #b8f36b0d; }
+
+/* Services are independent cards in a responsive, content-height grid. */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  align-items: start;
+  gap: 14px;
+}
+.service-card {
+  display: flex;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+}
+.service-card h3 {
+  width: 100%;
+  margin: 16px 0 10px;
+  font: 700 20px/1.3 'Space Grotesk', sans-serif;
+}
+.service-card p {
+  width: 100%;
+  margin: 0;
+  overflow: visible;
+  color: #a5acb7;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.service-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  border: 1px solid #b8f36b30;
+  border-radius: 12px;
+  background: #b8f36b0d;
+}
 .enhancement-card { animation: card-arrive .35s ease both; }
 @keyframes card-arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
 .project-card { transition: border-color .24s ease, box-shadow .24s ease; }
 .project-card:hover { border-color: #b8f36b70; box-shadow: 0 20px 50px #0004; }
-.project-info .text-link { display: inline-flex; align-items: center; min-height: 44px; margin: 8px 18px 0 0; padding: 8px 0; border: 0; background: transparent; color: #b8f36b; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.project-info .text-link { display: inline-flex; align-items: center; min-height: 44px; margin: 8px 18px 0 0; padding: 8px 0; border: 0; background: transparent; color: #b8f36b; font: inherit; cursor: pointer; text-decoration: none; }
 .project-info .text-link:hover { color: #d1ff9c; }
 
 .project-dialog {
@@ -32,7 +69,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid #b8f36b; outline-offs
 }
 .project-dialog::backdrop { background: #05070bd9; backdrop-filter: blur(5px); }
 .project-dialog-inner { position: relative; }
-.dialog-close { position: absolute; z-index: 2; top: 14px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffffff3b; border-radius: 50%; color: #fff; background: #090b10d9; font-size: 27px; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+.dialog-close { position: absolute; z-index: 2; top: 14px; right: 14px; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffffff3b; border-radius: 50%; color: #fff; background: #10141bcc; font-size: 24px; cursor: pointer; transition: background .2s ease, transform .2s ease; }
 .dialog-close:hover { background: #202a2d; transform: rotate(5deg); }
 .dialog-preview { min-height: 260px; padding: 36px; display: grid; place-items: center; background: radial-gradient(circle at 50% 45%, #294039, #101b1a 72%); }
 .dialog-preview .project-visual { width: 100%; min-height: 300px; padding: 24px; background: transparent; }
@@ -50,13 +87,13 @@ button:focus-visible, a:focus-visible { outline: 2px solid #b8f36b; outline-offs
 .dialog-live-link { min-height: 48px; text-decoration: none; }
 
 @media (max-width: 850px) {
-  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .project-card { grid-template-columns: 1fr; }
   .project-visual { min-height: 280px; }
 }
 @media (max-width: 600px) {
-  .service-grid { grid-template-columns: 1fr; gap: 12px; }
-  .service-card { min-height: 205px; padding: 22px; }
+  .service-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .service-card { padding: 22px; }
   .project-info .text-link { margin-right: 12px; }
   .project-dialog { width: calc(100% - 20px); max-height: 92vh; border-radius: 12px; }
   .dialog-preview { min-height: 210px; padding: 18px 10px; }
