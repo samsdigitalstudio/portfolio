@@ -22,6 +22,16 @@ if (menuButton && navigation) {
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
 
+// Normalize the service markup before observers or enhancements use it. If an
+// unclosed article nests later cards, moving each article into the grid makes
+// every service a separate sibling while retaining its existing content.
+const serviceGrid = document.querySelector('.service-grid');
+if (serviceGrid) {
+  [...serviceGrid.querySelectorAll('.service-card')].forEach((card) => {
+    serviceGrid.append(card);
+  });
+}
+
 const revealItems = document.querySelectorAll('.reveal');
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver((entries, currentObserver) => {
@@ -41,7 +51,8 @@ if ('IntersectionObserver' in window) {
 [
   'enhancements.css',
   'contact-enhancements.css',
-  'professional.css'
+  'professional.css',
+  'service-layout.css'
 ].forEach((href) => {
   const link = document.createElement('link');
   link.rel = 'stylesheet';
