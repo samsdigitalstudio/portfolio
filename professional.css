@@ -62,14 +62,27 @@
 }
 .service-card p { margin: 0; }
 
+.price-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+.price-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+.price-card .button { align-self: flex-start; margin-top: auto; }
+
 @media (max-width: 850px) {
   .section-wrap { width: min(100% - 44px, 720px); }
   .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .price-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
   .section-wrap { width: calc(100% - 36px); }
   .section-heading { align-items: flex-start; }
   .service-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .price-grid { grid-template-columns: minmax(0, 1fr); }
   .project-info { padding: 24px; }
   .project-visual { min-height: 230px; }
   .dialog-feature-list { gap: 8px; }

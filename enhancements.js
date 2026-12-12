@@ -26,10 +26,16 @@
     }
   ];
 
-  additionalServices.forEach((service, index) => {
+  const existingServiceNumbers = [...serviceGrid.querySelectorAll('.service-number')]
+    .map((number) => Number.parseInt(number.textContent, 10))
+    .filter(Number.isFinite);
+  let nextServiceNumber = Math.max(0, ...existingServiceNumbers) + 1;
+
+  additionalServices.forEach((service) => {
     const card = document.createElement('article');
     card.className = 'service-card enhancement-card';
-    card.innerHTML = `<span class="service-number">0${index + 5}</span><div class="service-icon" aria-hidden="true">${service.icon}</div><h3></h3><p></p>`;
+    card.innerHTML = `<span class="service-number">${String(nextServiceNumber).padStart(2, '0')}</span><div class="service-icon" aria-hidden="true">${service.icon}</div><h3></h3><p></p>`;
+    nextServiceNumber += 1;
     card.querySelector('h3').textContent = service.title;
     card.querySelector('p').textContent = service.description;
     serviceGrid.append(card);
