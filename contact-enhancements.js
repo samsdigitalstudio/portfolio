@@ -17,6 +17,8 @@ if (contactPanel) {
           <span class="contact-label">TELEFON</span>
           <a class="contact-value" href="tel:+420723173493">+420 723 173 493 <span>↗</span></a>
           <a class="button button-primary contact-button" id="send-inquiry-email" href="mailto:samsdigital.studio@seznam.cz?subject=Popt%C3%A1vka%20tvorby%20webov%C3%BDch%20str%C3%A1nek">Napsat e-mail <span>↗</span></a>
+          <button class="contact-copy-email" id="copy-contact-email" type="button">Zkopírovat e-mail</button>
+          <span class="contact-copy-status" id="copy-contact-email-status" aria-live="polite"></span>
         </div>
       </div>
 
@@ -82,7 +84,46 @@ Děkuji a budu se těšit na odpověď.</pre>
 
   const emailLink = contactPanel.querySelector('#send-inquiry-email');
   const template = contactPanel.querySelector('#inquiry-template');
+  const copyEmailButton = contactPanel.querySelector('#copy-contact-email');
+  const copyEmailStatus = contactPanel.querySelector('#copy-contact-email-status');
+  const emailAddress = 'samsdigital.studio@seznam.cz';
   const subject = 'Poptávka tvorby webových stránek';
   const body = template.textContent;
-  emailLink.href = `mailto:samsdigital.studio@seznam.cz?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  emailLink.href = `mailto:${emailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+  copyEmailButton.addEventListener('click', async () => {
+    let copied = false;
+
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(emailAddress);
+        copied = true;
+      } catch {
+        // Use the legacy copy method when clipboard permissions are unavailable.
+      }
+    }
+
+    if (!copied && document.execCommand) {
+      const temporaryInput = document.createElement('textarea');
+      temporaryInput.value = emailAddress;
+      temporaryInput.setAttribute('readonly', '');
+      temporaryInput.style.position = 'fixed';
+      temporaryInput.style.opacity = '0';
+      try {
+        document.body.appendChild(temporaryInput);
+        temporaryInput.focus();
+        temporaryInput.select();
+        temporaryInput.setSelectionRange(0, emailAddress.length);
+        copied = document.execCommand('copy');
+      } catch {
+        copied = false;
+      } finally {
+        temporaryInput.remove();
+      }
+    }
+
+    copyEmailStatus.textContent = copied
+      ? 'E-mailová adresa byla zkopírována.'
+      : 'E-mail se nepodařilo zkopírovat. Zkopírujte adresu výše.';
+  });
 }
