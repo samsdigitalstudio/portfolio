@@ -54,6 +54,20 @@
 .contact-email:hover { color: #d1ff9c; text-decoration: underline; text-underline-offset: 4px; }
 .contact-details .contact-value { width: fit-content; }
 .contact-details .contact-button { margin-top: 8px; }
+.contact-copy-email {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #b8f36b;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.contact-copy-email:hover { color: #d1ff9c; }
+.contact-copy-status { color: #a5acb7; font-size: 13px; }
 .contact-guide {
   padding: clamp(20px, 3vw, 30px);
   border: 1px solid #ffffff16;
