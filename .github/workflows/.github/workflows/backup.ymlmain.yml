@@ -1,0 +1,27 @@
+
+name: Portfolio Backup
+
+on:
+  schedule:
+    - cron: "0 3 * * 0"
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create ZIP backup
+        run: |
+          zip -r portfolio-backup.zip . \
+            -x ".git/*"
+
+      - name: Upload backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-backup
+          path: portfolio-backup.zip
+          retention-days: 90
